@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>比卡超 Pikachu｜電氣系檔案</title>
+  <style>
+    :root {
+      --bg-dark: #131829;
+      --card-bg: #1d253f;
+      --yellow: #ffd400;
+      --yellow-soft: #fff3a1;
+      --red-cheek: #ff4d4d;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: radial-gradient(circle at top, #243056, var(--bg-dark) 70%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 32px 16px;
+      transition: transform 0.08s ease;
+    }
+
+    body.shock {
+      animation: zapShake 0.35s ease;
+      box-shadow: inset 0 0 90px rgba(255, 212, 0, 0.55);
+    }
+
+    @keyframes zapShake {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-6px, 3px); }
+      40% { transform: translate(6px, -4px); }
+      60% { transform: translate(-4px, -2px); }
+      80% { transform: translate(4px, 3px); }
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 212, 0, 0.16);
+      color: var(--yellow);
+      border: 1px solid rgba(255, 212, 0, 0.45);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 0.06em;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--yellow);
+      text-shadow: 0 4px 20px rgba(255, 212, 0, 0.25);
+      margin-bottom: 8px;
+    }
+
+    header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .hero-card {
+      background: linear-gradient(145deg, #232d4d, var(--card-bg));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .pikachu-emblem {
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--yellow-soft), var(--yellow));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.2rem;
+      box-shadow: 0 0 32px rgba(255, 212, 0, 0.45);
+      position: relative;
+    }
+
+    .pikachu-emblem::after {
+      content: "";
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: var(--red-cheek);
+      border-radius: 50%;
+      bottom: 28px;
+      left: 16px;
+      box-shadow: 62px 0 0 var(--red-cheek);
+    }
+
+    .quote {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--yellow-soft);
+      margin-bottom: 18px;
+    }
+
+    .btn-volt {
+      background: var(--yellow);
+      color: #18181b;
+      border: none;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-volt:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 212, 0, 0.4);
+    }
+
+    .btn-volt:active {
+      transform: scale(0.97);
+    }
+
+    .status {
+      margin-top: 12px;
+      min-height: 24px;
+      color: var(--yellow);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .moves-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 22px 24px;
+    }
+
+    .moves-card h2 {
+      font-size: 1.2rem;
+      color: var(--yellow);
+      margin-bottom: 12px;
+    }
+
+    .moves-card ul {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .moves-card strong {
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="badge">NATIONAL DEX #0025 · ELECTRIC</div>
+      <h1>比卡超 Pikachu</h1>
+      <p>面頰兩側擁有儲存電力的囊袋，開心或緊張時會釋放出電火花。</p>
+    </header>
+
+    <section class="hero-card">
+      <div class="pikachu-emblem" aria-hidden="true">⚡</div>
+      <p class="quote" id="quoteText">「比卡～比卡超！」</p>
+      <button class="btn-volt" id="voltBtn" type="button">十萬伏特放電！</button>
+      <div class="status" id="statusText">電力儲備：100%</div>
+    </section>
+
+    <section class="grid" aria-label="基本資料">
+      <div class="stat-card">
+        <div class="stat-label">屬性</div>
+        <div class="stat-value">電</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">分類</div>
+        <div class="stat-value">老鼠寶可夢</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">身高 / 體重</div>
+        <div class="stat-value">0.4 m / 6.0 kg</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">特性</div>
+        <div class="stat-value">靜電</div>
+      </div>
+    </section>
+
+    <section class="moves-card">
+      <h2>代表招式</h2>
+      <ul>
+        <li><strong>十萬伏特：</strong>放出強大電流攻擊對手，偶爾會讓目標陷入麻痺。</li>
+        <li><strong>電光一閃：</strong>以肉眼難以捕捉的速度衝向對手發動突擊。</li>
+        <li><strong>伏特攻擊：</strong>讓全身纏繞電流後高速衝撞，威力極高。</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    const voltBtn = document.getElementById("voltBtn");
+    const statusText = document.getElementById("statusText");
+    const quoteText = document.getElementById("quoteText");
+
+    const lines = [
+      { quote: "「比卡丘～～～！」", status: "⚡ 釋放十萬伏特！電力重新充能中..." },
+      { quote: "「比卡！比卡！」", status: "⚡ 臉頰火花閃爍！靜電準備就緒。" },
+      { quote: "「比～卡～超☆」", status: "⚡ 滿電狀態！隨時可以出擊！" }
+    ];
+    let idx = 0;
+
+    voltBtn.addEventListener("click", () => {
+      document.body.classList.remove("shock");
+      void document.body.offsetWidth;
+      document.body.classList.add("shock");
+
+      const current = lines[idx % lines.length];
+      quoteText.textContent = current.quote;
+      statusText.textContent = current.status;
+      idx += 1;
+    });
+  </script>
+</body>
+</html>
